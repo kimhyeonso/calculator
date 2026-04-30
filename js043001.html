@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>과제_계산기 완성</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+
+        @font-face {
+        font-family: 'NostalgicKiteDrifting';
+        src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2604-1@1.0/Griun_InaDoongdoong-Rg.woff2') format('woff2');
+        font-weight: normal;
+        font-display: swap;
+        }
+
+        .wrapper{
+            width: 100vw;
+            height: 100vh;
+            /* background-color: #000; */
+            position: relative;
+            background-image: url(./image/background-03.png);
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+        }
+
+        .bgimg{
+            width: 800px;
+            height: 250px;
+            background-image: url(./image/chara.png);
+            background-repeat: no-repeat;
+            background-size: contain;
+            background-position: center;
+            position: absolute;
+            top: 70%;
+            left: 10px;
+        }
+
+        .outBox{
+            position: absolute;
+            top:50%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+            width: 650px;
+            height: 900px;
+            background-color: rgba(255, 255, 255, .6);
+            border-radius: 30px;
+            box-shadow: 0 0 10px rgba(61, 92, 128, 0.5);
+            border: 5px solid #fff;
+        }
+
+        .text{
+            font-family: 'NostalgicKiteDrifting';
+            font-size: 40px;
+            text-align: center;
+        }
+
+        .clear{
+            color: rgb(84, 59, 226);
+        }
+
+        .pass{
+            color: rgb(255, 55, 55);
+        }
+
+        #dis{
+            font-family: 'NostalgicKiteDrifting';
+            font-size: 80px;
+            width: 500px;
+            height: 100px;
+            background-color: #fff;
+            border: 5px dashed  rgb(255, 55, 55);;
+            margin: 40px auto;
+            border-radius: 75px;
+            margin-bottom: 30px;
+            line-height: 110px;
+            padding-left: 20px;
+            color: rgb(39, 39, 39);
+        }
+
+        .inBox-text {  
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 80px; 
+        }
+
+        .inBox{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            text-align: center;
+            line-height: 100px;
+        }
+
+        .box{
+            font-size: 40px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all .3s;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+        }
+
+        .signbox{
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+        }
+
+        .numbox{
+            background-color: rgba(255, 255, 255, 0.6);
+            width: 150px;
+            height: 100px;
+            border-radius: 30%;
+            box-shadow: 0 0 5px rgba(214, 214, 214, 0.6);
+        }
+
+        .box:hover{
+            transform: translate(20px, -20px);
+        }
+
+        .box1{
+            background-image: url(./image/seven.png);
+        }
+        .box2{
+            background-image: url(./image/eight.png);
+        }
+        .box3{
+            background-image: url(./image/nine.png);
+        }
+        .box4{
+            background-image: url(./image/four.png);
+        }
+        .box5{
+            background-image: url(./image/five.png);
+        }
+        .box6{
+            background-image: url(./image/six.png);
+        }
+        .box7{
+            background-image: url(./image/one.png);
+        }
+        .box8{
+            background-image: url(./image/two.png);
+        }
+        .box9{
+            background-image: url(./image/three.png);
+        }
+        .box10{
+            background-image: url(./image/01.png);
+            border-radius: 40%;
+            background-color: rgba(255, 255, 255, .8);
+            box-shadow: 0 0 5px rgba(73, 134, 73, .4);
+        }
+        .box11{
+            background-image: url(./image/zero.png);
+        }
+        .box12{
+            background-image: url(./image/02.png);
+            border-radius: 40%;
+            background-color: rgba(255, 255, 255, .8);
+            box-shadow: 0 0 5px rgba(73, 92, 134, 0.4);
+        }
+        .box13{
+            background-image: url(./image/03.png);
+            border-radius: 40%;
+            background-color: rgba(255, 255, 255, .8);
+            box-shadow: 0 0 5px rgba(87, 55, 7, 0.4);
+        }
+        .box14{
+            background-image: url(./image/04.png);
+            border-radius: 40%;
+            background-color: rgba(255, 255, 255, .8);
+            box-shadow: 0 0 5px rgba(7, 75, 87, 0.4);
+        }
+
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="bgimg"></div>
+    <div class="outBox">
+        <div id="dis">0</div>
+        <div class="inBox-text">
+         <div class="box clear text" data-number="clear">🧹clear</div>
+         <div class="box back text" data-number="back">back</div>
+         <div class="box pass text" data-number="=">⭐정답</div>
+         </div>
+         <div class="inBox">
+            <div class="box signbox box10" data-number="+"></div>
+            <div class="box signbox box12" data-number="-"></div>
+            <div class="box signbox box13" data-number="*"></div>
+            <div class="box signbox box14" data-number="%"></div>
+        </div>
+        <div class="inBox">
+            <div class="box numbox box1" data-number="7"></div>
+            <div class="box numbox box2" data-number="8"></div>
+            <div class="box numbox box3" data-number="9"></div>
+        </div>
+        <div class="inBox">
+            <div class="box numbox box4" data-number="4"></div>
+            <div class="box numbox box5" data-number="5"></div>
+            <div class="box numbox box6" data-number="6"></div>
+        </div>
+        <div class="inBox">
+            <div class="box numbox box7" data-number="1"></div>
+            <div class="box numbox box8" data-number="2"></div>
+            <div class="box numbox box9" data-number="3"></div>
+        </div>
+         <div class="inBox">
+            <div class="box numbox box11" data-number="0"></div>
+        </div> 
+    </div>
+    </div>
+
+    <!-- ------자바스크립트 구현 시작------ -->
+    <script>
+        const boxs = document.querySelectorAll(".box")
+        const dis = document.querySelector("#dis")
+
+        let expr = ''
+
+        boxs.forEach((item)=>{
+            item.addEventListener("click", ()=>{
+                let val = item.dataset.number
+                if(val === "clear"){
+                    expr = ''
+                    dis.innerHTML = "0"
+                    return
+                }
+
+                if(val === "back"){
+                    expr = expr.slice(0,-1)
+                    dis.innerHTML = expr === '' ? 0 : expr
+                    return
+                }
+
+                if(val === "="){
+                    if(val === "" || expr.endsWith("+") || expr.endsWith("-") || expr.endsWith("*")||expr.endsWith("%")){
+                        dis.innerHTML = "error"
+                        expr = ''
+                        return
+                    }
+                    let ans = eval(expr)
+                    dis.innerHTML = Number(ans).toLocaleString()
+                    expr = String(expr)
+                    return
+                }
+                expr += val
+
+                let parts
+                let ope
+
+                parts = expr.split("+")
+                ope = "+"
+
+                if(parts.length === 1){
+                    parts = expr.split("-")
+                    ope = "-"
+                }
+
+                if(parts.length === 1){
+                    parts = expr.split("*")
+                    ope = "*"
+                }
+
+                if(parts.length === 1){
+                    parts = expr.split("%")
+                    ope = "*"
+                }
+
+                if(parts.length === 1){
+                    dis.innerHTML = Number(parts[0].toLocaleLowerCase())
+                }else{
+                    dis.innerHTML = Number(parts[0].toLocaleLowerCase()) + ope + Number(parts[1].toLocaleLowerCase())
+                }
+            })
+        })
+    </script>
+</body>
+</html>
